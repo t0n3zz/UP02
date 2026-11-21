@@ -24,7 +24,6 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Фото товара -->
             <StackPanel Grid.Column="0" Width="240" Margin="0,0,18,0">
                 <TextBlock Text="Фото товара" Style="{StaticResource FieldLabelStyle}" />
                 <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
@@ -37,7 +36,7 @@
                         Click="ClearPhotoButton_Click"
                         Background="{StaticResource BackgroundBrush}" Margin="4,0" />
                 <TextBlock Text="Изображение уменьшается до 300×200 пикселей и сохраняется в папку приложения."
-                           Style="{StaticResource FieldLabelStyle}" Margin="4,6,4,0" />
+                           Style="{StaticResource FieldLabelStyle}" TextWrapping="Wrap" Margin="4,6,4,0" />
             </StackPanel>
 
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">

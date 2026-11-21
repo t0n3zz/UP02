@@ -9,15 +9,20 @@ using ToyStore.Models;
 
 namespace ToyStore.Views
 {
+    /// <summary>
+    /// Страница списка товаров.
+    /// </summary>
     public partial class ProductListPage : Page
     {
         private List<Product> allProducts = new List<Product>();
 
+        /// <summary>
+        /// Создаёт страницу и загружает список товаров.
+        /// </summary>
         public ProductListPage()
         {
             InitializeComponent();
 
-            // Шапка карточки берёт CanEdit отсюда, поэтому страница знает текущего пользователя.
             DataContext = AppSession.CurrentUser;
 
             ApplyRole();
@@ -25,7 +30,9 @@ namespace ToyStore.Views
             LoadProducts();
         }
 
-        /// <summary>Guests and clients see a plain list: no search, no sorting, no filtering.</summary>
+        /// <summary>
+        /// Показывает поиск, сортировку, фильтр и кнопку добавления только доступным ролям.
+        /// </summary>
         private void ApplyRole()
         {
             User user = AppSession.CurrentUser;
@@ -33,6 +40,9 @@ namespace ToyStore.Views
             AddButton.Visibility = user.CanEdit ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>
+        /// Заполняет фильтр по поставщику.
+        /// </summary>
         private void LoadSuppliers()
         {
             try
@@ -47,6 +57,9 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Загружает товары из базы данных и применяет текущие условия отбора.
+        /// </summary>
         private void LoadProducts()
         {
             try
@@ -64,9 +77,13 @@ namespace ToyStore.Views
             ApplyFilters();
         }
 
+        /// <summary>
+        /// Пересчитывает список при изменении поиска, сортировки или фильтра.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void Filters_Changed(object sender, EventArgs e)
         {
-            // Конструктор ещё не отработал — элементов списка пока нет.
             if (!IsInitialized)
             {
                 return;
@@ -76,8 +93,7 @@ namespace ToyStore.Views
         }
 
         /// <summary>
-        /// Search, supplier filter and sorting are applied together, in that order,
-        /// so the chosen sorting survives every change of the other two.
+        /// Применяет к списку поиск, фильтр и сортировку совместно.
         /// </summary>
         private void ApplyFilters()
         {
@@ -85,6 +101,7 @@ namespace ToyStore.Views
 
             if (AppSession.CurrentUser.CanSearchAndFilter)
             {
+                // сортировка последней, иначе фильтр собьёт порядок
                 result = FilterBySearch(result, SearchTextBox.Text);
                 result = FilterBySupplier(result);
                 Sort(result);
@@ -95,6 +112,12 @@ namespace ToyStore.Views
                 result.Count, allProducts.Count);
         }
 
+        /// <summary>
+        /// Отбирает товары, у которых строка поиска встречается в любом текстовом поле.
+        /// </summary>
+        /// <param name="source">Исходный список товаров.</param>
+        /// <param name="query">Строка поиска.</param>
+        /// <returns>Отобранные товары.</returns>
         private static List<Product> FilterBySearch(List<Product> source, string query)
         {
             string text = (query ?? string.Empty).Trim();
@@ -123,17 +146,27 @@ namespace ToyStore.Views
             return result;
         }
 
+        /// <summary>
+        /// Проверяет вхождение подстроки без учёта регистра.
+        /// </summary>
+        /// <param name="source">Исходный список.</param>
+        /// <param name="query">Строка поиска.</param>
+        /// <returns>true, если подстрока найдена.</returns>
         private static bool Contains(string source, string query)
         {
             return source != null
                 && source.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
+        /// <summary>
+        /// Отбирает товары выбранного поставщика.
+        /// </summary>
+        /// <param name="source">Исходный список.</param>
+        /// <returns>Отобранные товары.</returns>
         private List<Product> FilterBySupplier(List<Product> source)
         {
             Lookup selected = SupplierComboBox.SelectedItem as Lookup;
 
-            // Id = 0 — пункт «Все поставщики», фильтр сброшен.
             if (selected == null || selected.Id == 0)
             {
                 return source;
@@ -152,6 +185,10 @@ namespace ToyStore.Views
             return result;
         }
 
+        /// <summary>
+        /// Сортирует товары согласно выбранному режиму.
+        /// </summary>
+        /// <param name="products">Сортируемый список товаров.</param>
         private void Sort(List<Product> products)
         {
             switch (SortComboBox.SelectedIndex)
@@ -171,6 +208,11 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Открывает форму редактирования товара по щелчку на строке (только для администратора).
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void ProductRow_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (!AppSession.CurrentUser.CanEdit)
@@ -187,15 +229,20 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Открывает форму добавления товара.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             OpenEditor(null);
         }
 
         /// <summary>
-        /// Opens the product form. Only one editor may be open at a time, so the
-        /// administrator cannot change several products by accident.
+        /// Открывает форму товара, не допуская второго открытого окна редактирования, и обновляет список после сохранения.
         /// </summary>
+        /// <param name="product">Товар для редактирования или null для добавления.</param>
         private void OpenEditor(Product product)
         {
             if (ProductEditWindow.IsOpen)
@@ -217,9 +264,13 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Удаляет товар после подтверждения, если он не входит в заказы.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            // Иначе клик уйдёт в строку и откроет форму редактирования.
             e.Handled = true;
 
             Button button = sender as Button;

@@ -7,12 +7,17 @@ using System.IO;
 namespace ToyStore.Helpers
 {
     /// <summary>
-    /// Product photos. The task caps them at 300x200, keeps the file next to the
-    /// executable and stores only the relative path in the database.
+    /// Сохранение и удаление фотографий товаров в папке приложения.
     /// </summary>
     public static class ImageHelper
     {
+        /// <summary>
+        /// Максимальная ширина сохраняемого фото, пикселей.
+        /// </summary>
         public const int MaxWidth = 300;
+        /// <summary>
+        /// Максимальная высота сохраняемого фото, пикселей.
+        /// </summary>
         public const int MaxHeight = 200;
         private const string PhotoFolder = "Products";
 
@@ -22,9 +27,11 @@ namespace ToyStore.Helpers
         }
 
         /// <summary>
-        /// Shrinks the picture to fit 300x200 without distorting it and saves it under a
-        /// unique name. Returns the relative path to store in the database.
+        /// Уменьшает изображение до размера не более 300×200 пикселей с сохранением пропорций и сохраняет его в папку Products.
         /// </summary>
+        /// <param name="sourcePath">Полный путь к исходному изображению.</param>
+        /// <param name="article">Артикул товара.</param>
+        /// <returns>Путь к сохранённому файлу относительно папки приложения.</returns>
         public static string SaveResized(string sourcePath, string article)
         {
             if (!Directory.Exists(PhotoDirectory))
@@ -40,7 +47,7 @@ namespace ToyStore.Helpers
                 double ratio = Math.Min((double)MaxWidth / source.Width,
                                         (double)MaxHeight / source.Height);
 
-                // Не растягиваем изображения, которые и так меньше рамки.
+                // маленькие картинки не растягиваем
                 if (ratio > 1)
                 {
                     ratio = 1;
@@ -63,7 +70,10 @@ namespace ToyStore.Helpers
             return Path.Combine(PhotoFolder, fileName);
         }
 
-        /// <summary>Removes the previous file so replaced photos do not pile up on disk.</summary>
+        /// <summary>
+        /// Удаляет файл фото, если он существует; ошибки доступа к файлу игнорируются.
+        /// </summary>
+        /// <param name="relativePath">Путь к файлу относительно папки приложения.</param>
         public static void DeleteIfExists(string relativePath)
         {
             if (string.IsNullOrWhiteSpace(relativePath))
@@ -82,10 +92,15 @@ namespace ToyStore.Helpers
             }
             catch (IOException)
             {
-                // Файл занят другим процессом — не повод валить сохранение товара.
+
             }
         }
 
+        /// <summary>
+        /// Формирует уникальное имя файла фото из артикула и текущего времени.
+        /// </summary>
+        /// <param name="article">Артикул товара.</param>
+        /// <returns>Имя файла.</returns>
         private static string BuildFileName(string article)
         {
             string safeArticle = string.IsNullOrWhiteSpace(article) ? "product" : article.Trim();

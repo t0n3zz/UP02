@@ -9,9 +9,19 @@ using ToyStore.Models;
 
 namespace ToyStore.Helpers
 {
-    /// <summary>Product photo, falling back to the placeholder from the resources.</summary>
+    /// <summary>
+    /// Преобразует относительный путь к фото товара в изображение; при отсутствии файла подставляет заглушку picture.png.
+    /// </summary>
     public class PhotoConverter : IValueConverter
     {
+        /// <summary>
+        /// Преобразует значение привязки для отображения.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Значение для отображения.</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             string relativePath = value as string;
@@ -41,6 +51,15 @@ namespace ToyStore.Helpers
             return image;
         }
 
+        /// <summary>
+        /// Обратное преобразование не поддерживается.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Не возвращает значение.</returns>
+        /// <exception cref="NotSupportedException">Вызывается всегда.</exception>
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
@@ -48,10 +67,18 @@ namespace ToyStore.Helpers
     }
 
     /// <summary>
-    /// Row background: out of stock wins over a big discount, everything else stays white.
+    /// Определяет цвет фона строки товара по размеру скидки и наличию товара на складе.
     /// </summary>
     public class RowBackgroundConverter : IValueConverter
     {
+        /// <summary>
+        /// Преобразует значение привязки для отображения.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Значение для отображения.</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             Product product = value as Product;
@@ -60,6 +87,7 @@ namespace ToyStore.Helpers
                 return Brushes.White;
             }
 
+            // если товара нет на складе, голубой важнее скидки
             if (product.IsOutOfStock)
             {
                 return new SolidColorBrush(Color.FromRgb(0xAD, 0xD8, 0xE6));
@@ -73,14 +101,34 @@ namespace ToyStore.Helpers
             return Brushes.White;
         }
 
+        /// <summary>
+        /// Обратное преобразование не поддерживается.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Не возвращает значение.</returns>
+        /// <exception cref="NotSupportedException">Вызывается всегда.</exception>
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
         }
     }
 
+    /// <summary>
+    /// Преобразует логическое значение в видимость элемента; параметр invert инвертирует результат.
+    /// </summary>
     public class BoolToVisibilityConverter : IValueConverter
     {
+        /// <summary>
+        /// Преобразует значение привязки для отображения.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Значение для отображения.</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             bool flag = value is bool && (bool)value;
@@ -93,14 +141,34 @@ namespace ToyStore.Helpers
             return flag ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>
+        /// Обратное преобразование не поддерживается.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Не возвращает значение.</returns>
+        /// <exception cref="NotSupportedException">Вызывается всегда.</exception>
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
         }
     }
 
+    /// <summary>
+    /// Форматирует цену в рублях с двумя знаками после запятой.
+    /// </summary>
     public class PriceConverter : IValueConverter
     {
+        /// <summary>
+        /// Преобразует значение привязки для отображения.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Значение для отображения.</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (!(value is decimal))
@@ -111,14 +179,34 @@ namespace ToyStore.Helpers
             return ((decimal)value).ToString("N2", culture) + " ₽";
         }
 
+        /// <summary>
+        /// Обратное преобразование не поддерживается.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Не возвращает значение.</returns>
+        /// <exception cref="NotSupportedException">Вызывается всегда.</exception>
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();
         }
     }
 
+    /// <summary>
+    /// Форматирует размер скидки в процентах.
+    /// </summary>
     public class DiscountConverter : IValueConverter
     {
+        /// <summary>
+        /// Преобразует значение привязки для отображения.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Значение для отображения.</returns>
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             if (!(value is int))
@@ -130,6 +218,15 @@ namespace ToyStore.Helpers
             return discount > 0 ? discount + "%" : "без скидки";
         }
 
+        /// <summary>
+        /// Обратное преобразование не поддерживается.
+        /// </summary>
+        /// <param name="value">Исходное значение.</param>
+        /// <param name="targetType">Тип целевого свойства.</param>
+        /// <param name="parameter">Параметр конвертера.</param>
+        /// <param name="culture">Культура для форматирования.</param>
+        /// <returns>Не возвращает значение.</returns>
+        /// <exception cref="NotSupportedException">Вызывается всегда.</exception>
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotSupportedException();

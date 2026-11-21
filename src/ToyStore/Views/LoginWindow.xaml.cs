@@ -9,8 +9,14 @@ using ToyStore.Models;
 
 namespace ToyStore.Views
 {
+    /// <summary>
+    /// Окно входа в систему.
+    /// </summary>
     public partial class LoginWindow : Window
     {
+        /// <summary>
+        /// Создаёт окно входа и загружает логотип.
+        /// </summary>
         public LoginWindow()
         {
             InitializeComponent();
@@ -18,6 +24,9 @@ namespace ToyStore.Views
             LoginTextBox.Focus();
         }
 
+        /// <summary>
+        /// Загружает логотип компании из папки приложения.
+        /// </summary>
         private void LoadLogo()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "logo.png");
@@ -33,11 +42,21 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Выполняет вход по нажатию кнопки «Войти».
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void SignInButton_Click(object sender, RoutedEventArgs e)
         {
             SignIn();
         }
 
+        /// <summary>
+        /// Выполняет вход по нажатию Enter в поле пароля.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void PasswordBoxField_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter)
@@ -46,6 +65,9 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Проверяет заполнение полей и учётные данные и открывает главное окно.
+        /// </summary>
         private void SignIn()
         {
             string login = LoginTextBox.Text.Trim();
@@ -93,12 +115,21 @@ namespace ToyStore.Views
             OpenMainWindow(user);
         }
 
+        /// <summary>
+        /// Открывает главное окно в роли гостя.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void GuestButton_Click(object sender, RoutedEventArgs e)
         {
             AppSession.SignInAsGuest();
             OpenMainWindow(AppSession.CurrentUser);
         }
 
+        /// <summary>
+        /// Сохраняет пользователя в сеансе, открывает главное окно и закрывает окно входа.
+        /// </summary>
+        /// <param name="user">Пользователь, выполнивший вход.</param>
         private void OpenMainWindow(User user)
         {
             AppSession.CurrentUser = user;

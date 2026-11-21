@@ -4,8 +4,16 @@ using ToyStore.Models;
 
 namespace ToyStore.Data
 {
+    /// <summary>
+    /// Работа с учётными записями пользователей.
+    /// </summary>
     public static class UserRepository
     {
+        /// <summary>
+        /// Преобразует строку результата в пользователя.
+        /// </summary>
+        /// <param name="reader">Читатель результата запроса.</param>
+        /// <returns>Объект, заполненный значениями строки.</returns>
         private static User Map(SqlDataReader reader)
         {
             return new User
@@ -19,7 +27,12 @@ namespace ToyStore.Data
             };
         }
 
-        /// <summary>Returns the user with these credentials, or null when they do not match.</summary>
+        /// <summary>
+        /// Ищет пользователя по логину и паролю.
+        /// </summary>
+        /// <param name="login">Логин.</param>
+        /// <param name="password">Пароль.</param>
+        /// <returns>Найденный пользователь или null.</returns>
         public static User Authenticate(string login, string password)
         {
             List<User> found = Database.Query(@"
@@ -32,6 +45,10 @@ WHERE   u.Login = @login AND u.Password = @password", Map,
             return found.Count == 0 ? null : found[0];
         }
 
+        /// <summary>
+        /// Возвращает пользователей с ролью «Авторизированный клиент».
+        /// </summary>
+        /// <returns>Список клиентов.</returns>
         public static List<User> GetClients()
         {
             return Database.Query(@"

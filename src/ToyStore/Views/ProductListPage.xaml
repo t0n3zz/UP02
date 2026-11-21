@@ -24,7 +24,6 @@
 
         <TextBlock Grid.Row="0" Text="Список товаров" Style="{StaticResource HeaderTextStyle}" />
 
-        <!-- Поиск, сортировка и фильтрация: только менеджер и администратор -->
         <Border x:Name="ToolsPanel" Grid.Row="1"
                 Background="{StaticResource SecondaryBrush}"
                 Padding="10" Margin="0,0,0,10" CornerRadius="3">
@@ -108,9 +107,12 @@
                                     <Run Text="{Binding Title, Mode=OneWay}" />
                                 </TextBlock>
 
-                                <TextBlock Text="{Binding Description}" MaxHeight="34"
+                                <TextBlock MaxHeight="34"
                                            TextTrimming="CharacterEllipsis" Margin="0,2,0,4"
-                                           Foreground="{StaticResource MutedTextBrush}" />
+                                           Foreground="{StaticResource MutedTextBrush}">
+                                    <Run Text="Описание товара: " FontWeight="Bold" />
+                                    <Run Text="{Binding Description, Mode=OneWay}" />
+                                </TextBlock>
 
                                 <TextBlock>
                                     <Run Text="Артикул: " FontWeight="Bold" />
@@ -127,12 +129,10 @@
 
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="Цена: " FontWeight="Bold" />
-                                    <!-- Цена без скидки -->
                                     <TextBlock Text="{Binding Price, Converter={StaticResource PriceConverter}}"
                                                Visibility="{Binding HasDiscount,
                                                    Converter={StaticResource BoolToVisibility},
                                                    ConverterParameter=invert}" />
-                                    <!-- Цена со скидкой: старая зачёркнута красным, итоговая чёрным -->
                                     <TextBlock Text="{Binding Price, Converter={StaticResource PriceConverter}}"
                                                Foreground="{StaticResource OldPriceBrush}"
                                                TextDecorations="Strikethrough"

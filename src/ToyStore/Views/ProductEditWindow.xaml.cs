@@ -12,11 +12,19 @@ using ToyStore.Models;
 
 namespace ToyStore.Views
 {
+    /// <summary>
+    /// Окно добавления и редактирования товара.
+    /// </summary>
     public partial class ProductEditWindow : Window
     {
-        /// <summary>The only editor allowed to be open, so no two products change at once.</summary>
+        /// <summary>
+        /// Открытое окно редактирования товара или null.
+        /// </summary>
         public static ProductEditWindow Current { get; private set; }
 
+        /// <summary>
+        /// Открыто ли сейчас окно редактирования товара.
+        /// </summary>
         public static bool IsOpen
         {
             get { return Current != null; }
@@ -28,6 +36,10 @@ namespace ToyStore.Views
         private string currentPhotoPath;
         private bool photoCleared;
 
+        /// <summary>
+        /// Создаёт окно и заполняет поля данными товара.
+        /// </summary>
+        /// <param name="product">Редактируемый товар или null для добавления нового.</param>
         public ProductEditWindow(Product product)
         {
             InitializeComponent();
@@ -51,12 +63,19 @@ namespace ToyStore.Views
             UpdatePhotoPreview();
         }
 
+        /// <summary>
+        /// Сбрасывает ссылку на открытое окно при его закрытии.
+        /// </summary>
+        /// <param name="e">Данные события.</param>
         protected override void OnClosed(EventArgs e)
         {
             Current = null;
             base.OnClosed(e);
         }
 
+        /// <summary>
+        /// Заполняет выпадающие списки справочников.
+        /// </summary>
         private void LoadLookups()
         {
             try
@@ -73,12 +92,14 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Готовит форму к добавлению нового товара.
+        /// </summary>
         private void PrepareForNewProduct()
         {
             Title = "МирИгрушек — добавление товара";
             HeaderTextBlock.Text = "Добавление товара";
 
-            // При добавлении ID не показывается: он вычисляется при сохранении.
             IdPanel.Visibility = Visibility.Collapsed;
 
             CategoryComboBox.SelectedIndex = 0;
@@ -90,6 +111,10 @@ namespace ToyStore.Views
             DiscountTextBox.Text = "0";
         }
 
+        /// <summary>
+        /// Заполняет поля формы данными товара.
+        /// </summary>
+        /// <param name="product">Редактируемый товар.</param>
         private void FillFrom(Product product)
         {
             Title = "МирИгрушек — редактирование товара";
@@ -109,6 +134,11 @@ namespace ToyStore.Views
             SelectLookup(UnitComboBox, product.UnitId);
         }
 
+        /// <summary>
+        /// Выбирает в выпадающем списке элемент с указанным идентификатором.
+        /// </summary>
+        /// <param name="box">Выпадающий список.</param>
+        /// <param name="id">Идентификатор элемента.</param>
         private static void SelectLookup(System.Windows.Controls.ComboBox box, int id)
         {
             List<Lookup> items = box.ItemsSource as List<Lookup>;
@@ -128,6 +158,9 @@ namespace ToyStore.Views
             }
         }
 
+        /// <summary>
+        /// Показывает выбранное, текущее или замещающее фото товара.
+        /// </summary>
         private void UpdatePhotoPreview()
         {
             string path = null;
@@ -160,6 +193,11 @@ namespace ToyStore.Views
             PhotoImage.Source = image;
         }
 
+        /// <summary>
+        /// Открывает диалог выбора изображения товара.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void ChoosePhotoButton_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog dialog = new OpenFileDialog
@@ -178,6 +216,11 @@ namespace ToyStore.Views
             UpdatePhotoPreview();
         }
 
+        /// <summary>
+        /// Убирает фото товара.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void ClearPhotoButton_Click(object sender, RoutedEventArgs e)
         {
             selectedPhotoSourcePath = null;
@@ -185,11 +228,21 @@ namespace ToyStore.Views
             UpdatePhotoPreview();
         }
 
+        /// <summary>
+        /// Закрывает окно без сохранения.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             DialogResult = false;
         }
 
+        /// <summary>
+        /// Проверяет данные и сохраняет товар в базе данных.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             string article = ArticleTextBox.Text.Trim();
@@ -258,7 +311,15 @@ namespace ToyStore.Views
             }
         }
 
-        /// <summary>Collects every problem at once instead of reporting them one by one.</summary>
+        /// <summary>
+        /// Проверяет заполнение полей и преобразует числовые значения.
+        /// </summary>
+        /// <param name="article">Артикул товара.</param>
+        /// <param name="title">Наименование товара.</param>
+        /// <param name="price">Полученная цена.</param>
+        /// <param name="stock">Полученное количество на складе.</param>
+        /// <param name="discount">Полученная скидка.</param>
+        /// <returns>Перечень ошибок или null, если данные корректны.</returns>
         private string Validate(string article, string title,
             out decimal price, out int stock, out int discount)
         {
@@ -327,7 +388,12 @@ namespace ToyStore.Views
             return problems.Length == 0 ? null : problems.ToString();
         }
 
-        /// <summary>Accepts both the comma and the dot as the decimal separator.</summary>
+        /// <summary>
+        /// Преобразует текст в цену, принимая точку и запятую как разделитель.
+        /// </summary>
+        /// <param name="text">Введённый текст.</param>
+        /// <param name="price">Полученная цена.</param>
+        /// <returns>true, если текст является числом.</returns>
         private static bool TryParsePrice(string text, out decimal price)
         {
             string normalized = (text ?? string.Empty).Trim().Replace('.', ',');
@@ -337,9 +403,10 @@ namespace ToyStore.Views
         }
 
         /// <summary>
-        /// Works out what to store in PhotoPath and keeps the folder tidy: a replaced
-        /// or removed picture is deleted from disk.
+        /// Сохраняет новое фото и удаляет прежнее; возвращает путь для записи в базу данных.
         /// </summary>
+        /// <param name="article">Артикул товара, по которому формируется имя файла.</param>
+        /// <returns>Путь к фото для записи в базу данных.</returns>
         private string ResolvePhotoPath(string article)
         {
             if (selectedPhotoSourcePath != null)

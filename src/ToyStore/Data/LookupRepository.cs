@@ -4,13 +4,27 @@ using ToyStore.Models;
 
 namespace ToyStore.Data
 {
+    /// <summary>
+    /// Загрузка справочников для выпадающих списков.
+    /// </summary>
     public static class LookupRepository
     {
+        /// <summary>
+        /// Преобразует строку результата в элемент справочника.
+        /// </summary>
+        /// <param name="reader">Читатель результата запроса.</param>
+        /// <returns>Объект, заполненный значениями строки.</returns>
         private static Lookup Map(SqlDataReader reader)
         {
             return new Lookup { Id = reader.GetInt32(0), Title = reader.GetString(1) };
         }
 
+        /// <summary>
+        /// Загружает справочник из указанной таблицы, отсортированный по названию.
+        /// </summary>
+        /// <param name="table">Имя таблицы справочника.</param>
+        /// <param name="idColumn">Имя столбца-идентификатора.</param>
+        /// <returns>Записи справочника.</returns>
         private static List<Lookup> Load(string table, string idColumn)
         {
             string sql = string.Format(
@@ -18,38 +32,65 @@ namespace ToyStore.Data
             return Database.Query(sql, Map);
         }
 
+        /// <summary>
+        /// Возвращает категории товаров.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetCategories()
         {
             return Load("Category", "CategoryId");
         }
 
+        /// <summary>
+        /// Возвращает поставщиков.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetSuppliers()
         {
             return Load("Supplier", "SupplierId");
         }
 
+        /// <summary>
+        /// Возвращает производителей.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetManufacturers()
         {
             return Load("Manufacturer", "ManufacturerId");
         }
 
+        /// <summary>
+        /// Возвращает единицы измерения.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetUnits()
         {
             return Load("Unit", "UnitId");
         }
 
+        /// <summary>
+        /// Возвращает статусы заказа.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetOrderStatuses()
         {
             return Load("OrderStatus", "OrderStatusId");
         }
 
+        /// <summary>
+        /// Возвращает адреса пунктов выдачи.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetPickupPoints()
         {
             return Database.Query(
                 "SELECT PickupPointId, Address FROM dbo.PickupPoint ORDER BY PickupPointId", Map);
         }
 
-        /// <summary>Suppliers for the filter box, with the reset item on top.</summary>
+        /// <summary>
+        /// Возвращает поставщиков с первым пунктом «Все поставщики» для сброса фильтра.
+        /// </summary>
+        /// <returns>Записи справочника.</returns>
         public static List<Lookup> GetSuppliersWithAll()
         {
             List<Lookup> suppliers = GetSuppliers();

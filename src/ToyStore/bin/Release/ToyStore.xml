@@ -1,0 +1,1361 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ToyStore</name>
+    </assembly>
+    <members>
+        <member name="T:ToyStore.App">
+            <summary>
+            Приложение WPF: запуск и глобальная обработка непредвиденных ошибок.
+            </summary>
+            <summary>
+            App
+            </summary>
+        </member>
+        <member name="M:ToyStore.App.Application_Startup(System.Object,System.Windows.StartupEventArgs)">
+            <summary>
+            Подключает глобальный обработчик ошибок и открывает окно входа.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.App.OnUnhandledException(System.Object,System.Windows.Threading.DispatcherUnhandledExceptionEventArgs)">
+            <summary>
+            Показывает сообщение о непредвиденной ошибке вместо аварийного завершения приложения.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.App.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="M:ToyStore.App.Main">
+            <summary>
+            Application Entry Point.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Data.Database">
+            <summary>
+            Выполнение SQL-запросов к базе данных средствами ADO.NET.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Data.Database.ConnectionString">
+            <summary>
+            Строка подключения из файла конфигурации приложения.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.Database.CreateCommand(System.Data.SqlClient.SqlConnection,System.String,System.Object[])">
+            <summary>
+            Создаёт команду и добавляет параметры, переданные парами «имя, значение».
+            </summary>
+            <param name="connection">Открытое подключение к базе данных.</param>
+            <param name="sql">Текст SQL-запроса.</param>
+            <param name="parameters">Параметры запроса парами «имя, значение».</param>
+            <returns>Команда с параметрами.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.Query``1(System.String,System.Func{System.Data.SqlClient.SqlDataReader,``0},System.Object[])">
+            <summary>
+            Выполняет запрос и преобразует каждую строку результата в объект.
+            </summary>
+            <typeparam name="T">Тип объектов результата.</typeparam>
+            <param name="sql">Текст SQL-запроса.</param>
+            <param name="map">Функция преобразования строки результата в объект.</param>
+            <param name="parameters">Параметры запроса парами «имя, значение».</param>
+            <returns>Список объектов.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.Execute(System.String,System.Object[])">
+            <summary>
+            Выполняет команду, не возвращающую набор данных.
+            </summary>
+            <param name="sql">Текст SQL-запроса.</param>
+            <param name="parameters">Параметры запроса парами «имя, значение».</param>
+            <returns>Количество затронутых строк.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.Scalar(System.String,System.Object[])">
+            <summary>
+            Выполняет запрос и возвращает первое значение результата.
+            </summary>
+            <param name="sql">Текст SQL-запроса.</param>
+            <param name="parameters">Параметры запроса парами «имя, значение».</param>
+            <returns>Первое значение первой строки результата.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.EnsureAvailable">
+            <summary>
+            Проверяет доступность базы данных пробным подключением.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.Database.GetString(System.Data.SqlClient.SqlDataReader,System.Int32)">
+            <summary>
+            Читает строковое значение столбца с учётом NULL.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <param name="index">Номер столбца.</param>
+            <returns>Строка или null.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.GetNullableInt(System.Data.SqlClient.SqlDataReader,System.Int32)">
+            <summary>
+            Читает целое значение столбца с учётом NULL.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <param name="index">Номер столбца.</param>
+            <returns>Число или null.</returns>
+        </member>
+        <member name="M:ToyStore.Data.Database.GetNullableDate(System.Data.SqlClient.SqlDataReader,System.Int32)">
+            <summary>
+            Читает дату из столбца с учётом NULL.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <param name="index">Номер столбца.</param>
+            <returns>Дата или null.</returns>
+        </member>
+        <member name="T:ToyStore.Data.LookupRepository">
+            <summary>
+            Загрузка справочников для выпадающих списков.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.Map(System.Data.SqlClient.SqlDataReader)">
+            <summary>
+            Преобразует строку результата в элемент справочника.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <returns>Объект, заполненный значениями строки.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.Load(System.String,System.String)">
+            <summary>
+            Загружает справочник из указанной таблицы, отсортированный по названию.
+            </summary>
+            <param name="table">Имя таблицы справочника.</param>
+            <param name="idColumn">Имя столбца-идентификатора.</param>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetCategories">
+            <summary>
+            Возвращает категории товаров.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetSuppliers">
+            <summary>
+            Возвращает поставщиков.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetManufacturers">
+            <summary>
+            Возвращает производителей.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetUnits">
+            <summary>
+            Возвращает единицы измерения.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetOrderStatuses">
+            <summary>
+            Возвращает статусы заказа.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetPickupPoints">
+            <summary>
+            Возвращает адреса пунктов выдачи.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="M:ToyStore.Data.LookupRepository.GetSuppliersWithAll">
+            <summary>
+            Возвращает поставщиков с первым пунктом «Все поставщики» для сброса фильтра.
+            </summary>
+            <returns>Записи справочника.</returns>
+        </member>
+        <member name="T:ToyStore.Data.OrderRepository">
+            <summary>
+            Чтение и изменение заказов в базе данных.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.Map(System.Data.SqlClient.SqlDataReader)">
+            <summary>
+            Преобразует строку результата в заказ.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <returns>Объект, заполненный значениями строки.</returns>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.GetAll">
+            <summary>
+            Возвращает все заказы вместе с их составом.
+            </summary>
+            <returns>Список заказов.</returns>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.GetNextId">
+            <summary>
+            Вычисляет номер нового заказа: на 1 больше максимального.
+            </summary>
+            <returns>Новый номер заказа.</returns>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.GetNextReceiveCode">
+            <summary>
+            Вычисляет код получения для нового заказа.
+            </summary>
+            <returns>Код получения.</returns>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.Insert(ToyStore.Models.Order)">
+            <summary>
+            Добавляет заказ в базу данных.
+            </summary>
+            <param name="order">Добавляемый заказ.</param>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.Update(ToyStore.Models.Order)">
+            <summary>
+            Сохраняет изменения заказа.
+            </summary>
+            <param name="order">Изменённый заказ.</param>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.ReplaceItems(System.Int32,System.Collections.Generic.List{ToyStore.Models.OrderItem})">
+            <summary>
+            Заменяет состав заказа указанным списком позиций.
+            </summary>
+            <param name="orderId">Номер заказа.</param>
+            <param name="items">Позиции заказа.</param>
+        </member>
+        <member name="M:ToyStore.Data.OrderRepository.Delete(System.Int32)">
+            <summary>
+            Удаляет заказ вместе с его составом.
+            </summary>
+            <param name="orderId">Номер заказа.</param>
+        </member>
+        <member name="T:ToyStore.Data.ProductRepository">
+            <summary>
+            Чтение и изменение товаров в базе данных.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.Map(System.Data.SqlClient.SqlDataReader)">
+            <summary>
+            Преобразует строку результата в товар.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <returns>Объект, заполненный значениями строки.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.GetAll">
+            <summary>
+            Возвращает все товары со значениями справочников.
+            </summary>
+            <returns>Список товаров.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.GetByArticle(System.String)">
+            <summary>
+            Находит товар по артикулу.
+            </summary>
+            <param name="article">Артикул товара.</param>
+            <returns>Товар или null.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.GetNextId">
+            <summary>
+            Вычисляет ID нового товара: на 1 больше максимального.
+            </summary>
+            <returns>Новый идентификатор.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.ArticleExists(System.String,System.Int32)">
+            <summary>
+            Проверяет, занят ли артикул другим товаром.
+            </summary>
+            <param name="article">Артикул товара.</param>
+            <param name="exceptProductId">ID товара, который не учитывается при проверке.</param>
+            <returns>true, если артикул уже используется.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.IsUsedInOrders(System.Int32)">
+            <summary>
+            Проверяет, входит ли товар хотя бы в один заказ.
+            </summary>
+            <param name="productId">Идентификатор товара.</param>
+            <returns>true, если товар есть в заказах.</returns>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.Insert(ToyStore.Models.Product)">
+            <summary>
+            Добавляет товар в базу данных.
+            </summary>
+            <param name="product">Добавляемый товар.</param>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.Update(ToyStore.Models.Product)">
+            <summary>
+            Сохраняет изменения товара.
+            </summary>
+            <param name="product">Изменённый товар.</param>
+        </member>
+        <member name="M:ToyStore.Data.ProductRepository.Delete(System.Int32)">
+            <summary>
+            Удаляет товар.
+            </summary>
+            <param name="productId">Идентификатор товара.</param>
+        </member>
+        <member name="T:ToyStore.Data.UserRepository">
+            <summary>
+            Работа с учётными записями пользователей.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Data.UserRepository.Map(System.Data.SqlClient.SqlDataReader)">
+            <summary>
+            Преобразует строку результата в пользователя.
+            </summary>
+            <param name="reader">Читатель результата запроса.</param>
+            <returns>Объект, заполненный значениями строки.</returns>
+        </member>
+        <member name="M:ToyStore.Data.UserRepository.Authenticate(System.String,System.String)">
+            <summary>
+            Ищет пользователя по логину и паролю.
+            </summary>
+            <param name="login">Логин.</param>
+            <param name="password">Пароль.</param>
+            <returns>Найденный пользователь или null.</returns>
+        </member>
+        <member name="M:ToyStore.Data.UserRepository.GetClients">
+            <summary>
+            Возвращает пользователей с ролью «Авторизированный клиент».
+            </summary>
+            <returns>Список клиентов.</returns>
+        </member>
+        <member name="T:ToyStore.Helpers.AppSession">
+            <summary>
+            Данные текущего сеанса работы с приложением.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Helpers.AppSession.CurrentUser">
+            <summary>
+            Пользователь, выполнивший вход, или гость.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.AppSession.SignInAsGuest">
+            <summary>
+            Начинает сеанс в роли гостя.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.AppSession.SignOut">
+            <summary>
+            Завершает текущий сеанс.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Helpers.PhotoConverter">
+            <summary>
+            Преобразует относительный путь к фото товара в изображение; при отсутствии файла подставляет заглушку picture.png.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.PhotoConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует значение привязки для отображения.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Значение для отображения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.PhotoConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Не возвращает значение.</returns>
+            <exception cref="T:System.NotSupportedException">Вызывается всегда.</exception>
+        </member>
+        <member name="T:ToyStore.Helpers.RowBackgroundConverter">
+            <summary>
+            Определяет цвет фона строки товара по размеру скидки и наличию товара на складе.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.RowBackgroundConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует значение привязки для отображения.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Значение для отображения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.RowBackgroundConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Не возвращает значение.</returns>
+            <exception cref="T:System.NotSupportedException">Вызывается всегда.</exception>
+        </member>
+        <member name="T:ToyStore.Helpers.BoolToVisibilityConverter">
+            <summary>
+            Преобразует логическое значение в видимость элемента; параметр invert инвертирует результат.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.BoolToVisibilityConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует значение привязки для отображения.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Значение для отображения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.BoolToVisibilityConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Не возвращает значение.</returns>
+            <exception cref="T:System.NotSupportedException">Вызывается всегда.</exception>
+        </member>
+        <member name="T:ToyStore.Helpers.PriceConverter">
+            <summary>
+            Форматирует цену в рублях с двумя знаками после запятой.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.PriceConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует значение привязки для отображения.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Значение для отображения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.PriceConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Не возвращает значение.</returns>
+            <exception cref="T:System.NotSupportedException">Вызывается всегда.</exception>
+        </member>
+        <member name="T:ToyStore.Helpers.DiscountConverter">
+            <summary>
+            Форматирует размер скидки в процентах.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.DiscountConverter.Convert(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Преобразует значение привязки для отображения.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Значение для отображения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.DiscountConverter.ConvertBack(System.Object,System.Type,System.Object,System.Globalization.CultureInfo)">
+            <summary>
+            Обратное преобразование не поддерживается.
+            </summary>
+            <param name="value">Исходное значение.</param>
+            <param name="targetType">Тип целевого свойства.</param>
+            <param name="parameter">Параметр конвертера.</param>
+            <param name="culture">Культура для форматирования.</param>
+            <returns>Не возвращает значение.</returns>
+            <exception cref="T:System.NotSupportedException">Вызывается всегда.</exception>
+        </member>
+        <member name="T:ToyStore.Helpers.Dialogs">
+            <summary>
+            Стандартные окна сообщений с заголовком и пиктограммой, соответствующими типу сообщения.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.Dialogs.ShowError(System.String)">
+            <summary>
+            Показывает сообщение об ошибке.
+            </summary>
+            <param name="message">Текст сообщения.</param>
+        </member>
+        <member name="M:ToyStore.Helpers.Dialogs.ShowWarning(System.String)">
+            <summary>
+            Показывает предупреждение.
+            </summary>
+            <param name="message">Текст сообщения.</param>
+        </member>
+        <member name="M:ToyStore.Helpers.Dialogs.ShowInfo(System.String)">
+            <summary>
+            Показывает информационное сообщение.
+            </summary>
+            <param name="message">Текст сообщения.</param>
+        </member>
+        <member name="M:ToyStore.Helpers.Dialogs.Confirm(System.String)">
+            <summary>
+            Запрашивает подтверждение необратимого действия; по умолчанию выбран ответ «Нет».
+            </summary>
+            <param name="message">Текст сообщения.</param>
+            <returns>true, если пользователь нажал «Да».</returns>
+        </member>
+        <member name="T:ToyStore.Helpers.ImageHelper">
+            <summary>
+            Сохранение и удаление фотографий товаров в папке приложения.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Helpers.ImageHelper.MaxWidth">
+            <summary>
+            Максимальная ширина сохраняемого фото, пикселей.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Helpers.ImageHelper.MaxHeight">
+            <summary>
+            Максимальная высота сохраняемого фото, пикселей.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Helpers.ImageHelper.SaveResized(System.String,System.String)">
+            <summary>
+            Уменьшает изображение до размера не более 300×200 пикселей с сохранением пропорций и сохраняет его в папку Products.
+            </summary>
+            <param name="sourcePath">Полный путь к исходному изображению.</param>
+            <param name="article">Артикул товара.</param>
+            <returns>Путь к сохранённому файлу относительно папки приложения.</returns>
+        </member>
+        <member name="M:ToyStore.Helpers.ImageHelper.DeleteIfExists(System.String)">
+            <summary>
+            Удаляет файл фото, если он существует; ошибки доступа к файлу игнорируются.
+            </summary>
+            <param name="relativePath">Путь к файлу относительно папки приложения.</param>
+        </member>
+        <member name="M:ToyStore.Helpers.ImageHelper.BuildFileName(System.String)">
+            <summary>
+            Формирует уникальное имя файла фото из артикула и текущего времени.
+            </summary>
+            <param name="article">Артикул товара.</param>
+            <returns>Имя файла.</returns>
+        </member>
+        <member name="T:ToyStore.Models.Role">
+            <summary>
+            Роль пользователя системы.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Role.RoleId">
+            <summary>
+            Идентификатор роли.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Role.Title">
+            <summary>
+            Название роли.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Models.Role.Administrator">
+            <summary>
+            Название роли администратора.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Models.Role.Manager">
+            <summary>
+            Название роли менеджера.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Models.Role.Client">
+            <summary>
+            Название роли авторизированного клиента.
+            </summary>
+        </member>
+        <member name="F:ToyStore.Models.Role.Guest">
+            <summary>
+            Название роли гостя.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Models.User">
+            <summary>
+            Пользователь системы.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.UserId">
+            <summary>
+            Идентификатор пользователя.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.RoleId">
+            <summary>
+            Идентификатор роли.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.FullName">
+            <summary>
+            ФИО пользователя.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.Login">
+            <summary>
+            Логин.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.Password">
+            <summary>
+            Пароль.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.RoleTitle">
+            <summary>
+            Название роли.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.IsAdministrator">
+            <summary>
+            Является ли пользователь администратором.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.IsManager">
+            <summary>
+            Является ли пользователь менеджером.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.CanSearchAndFilter">
+            <summary>
+            Доступны ли поиск, сортировка и фильтрация товаров.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.CanSeeOrders">
+            <summary>
+            Доступен ли просмотр заказов.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.User.CanEdit">
+            <summary>
+            Доступны ли добавление, редактирование и удаление данных.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Models.User.CreateGuest">
+            <summary>
+            Создаёт пользователя для работы в роли гостя.
+            </summary>
+            <returns>Пользователь-гость.</returns>
+        </member>
+        <member name="T:ToyStore.Models.Lookup">
+            <summary>
+            Элемент справочника для выпадающего списка.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Lookup.Id">
+            <summary>
+            Идентификатор записи справочника.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Lookup.Title">
+            <summary>
+            Отображаемое название.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Models.Lookup.ToString">
+            <summary>
+            Возвращает название для отображения в списке.
+            </summary>
+            <returns>Название записи.</returns>
+        </member>
+        <member name="T:ToyStore.Models.Product">
+            <summary>
+            Товар.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.ProductId">
+            <summary>
+            Идентификатор товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.Article">
+            <summary>
+            Артикул.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.Title">
+            <summary>
+            Наименование товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.Description">
+            <summary>
+            Описание товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.CategoryId">
+            <summary>
+            Идентификатор категории.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.SupplierId">
+            <summary>
+            Идентификатор поставщика.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.ManufacturerId">
+            <summary>
+            Идентификатор производителя.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.UnitId">
+            <summary>
+            Идентификатор единицы измерения.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.Price">
+            <summary>
+            Цена без скидки.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.Discount">
+            <summary>
+            Действующая скидка, %.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.StockQuantity">
+            <summary>
+            Количество на складе.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.PhotoPath">
+            <summary>
+            Путь к фото относительно папки приложения.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.CategoryTitle">
+            <summary>
+            Название категории.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.SupplierTitle">
+            <summary>
+            Название поставщика.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.ManufacturerTitle">
+            <summary>
+            Название производителя.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.UnitTitle">
+            <summary>
+            Единица измерения.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.FinalPrice">
+            <summary>
+            Итоговая цена с учётом скидки.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.HasDiscount">
+            <summary>
+            Есть ли у товара скидка.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.IsOutOfStock">
+            <summary>
+            Отсутствует ли товар на складе.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Product.IsBigDiscount">
+            <summary>
+            Превышает ли скидка порог подсветки строки из задания.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Models.OrderItem">
+            <summary>
+            Позиция заказа: товар и его количество.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.OrderItem.OrderId">
+            <summary>
+            Номер заказа.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.OrderItem.ProductId">
+            <summary>
+            Идентификатор товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.OrderItem.Quantity">
+            <summary>
+            Количество товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.OrderItem.Article">
+            <summary>
+            Артикул товара.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.OrderItem.ProductTitle">
+            <summary>
+            Наименование товара.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Models.Order">
+            <summary>
+            Заказ.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.OrderId">
+            <summary>
+            Номер заказа.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.OrderDate">
+            <summary>
+            Дата заказа.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.DeliveryDate">
+            <summary>
+            Дата выдачи.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.PickupPointId">
+            <summary>
+            Идентификатор пункта выдачи.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.UserId">
+            <summary>
+            Идентификатор клиента или null, если клиент не указан.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.ReceiveCode">
+            <summary>
+            Код для получения заказа.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.OrderStatusId">
+            <summary>
+            Идентификатор статуса.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.PickupPointAddress">
+            <summary>
+            Адрес пункта выдачи.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.StatusTitle">
+            <summary>
+            Название статуса.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.ClientName">
+            <summary>
+            ФИО клиента.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.Items">
+            <summary>
+            Состав заказа.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Models.Order.#ctor">
+            <summary>
+            Создаёт заказ с пустым составом.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Models.Order.ArticleList">
+            <summary>
+            Артикулы товаров заказа через запятую.
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.LoginWindow">
+            <summary>
+            Окно входа в систему.
+            </summary>
+            <summary>
+            LoginWindow
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.#ctor">
+            <summary>
+            Создаёт окно входа и загружает логотип.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.LoadLogo">
+            <summary>
+            Загружает логотип компании из папки приложения.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.SignInButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Выполняет вход по нажатию кнопки «Войти».
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.PasswordBoxField_KeyDown(System.Object,System.Windows.Input.KeyEventArgs)">
+            <summary>
+            Выполняет вход по нажатию Enter в поле пароля.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.SignIn">
+            <summary>
+            Проверяет заполнение полей и учётные данные и открывает главное окно.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.GuestButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает главное окно в роли гостя.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.OpenMainWindow(ToyStore.Models.User)">
+            <summary>
+            Сохраняет пользователя в сеансе, открывает главное окно и закрывает окно входа.
+            </summary>
+            <param name="user">Пользователь, выполнивший вход.</param>
+        </member>
+        <member name="M:ToyStore.Views.LoginWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.MainWindow">
+            <summary>
+            Главное окно: шапка с логотипом и ФИО пользователя, навигация между страницами.
+            </summary>
+            <summary>
+            MainWindow
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.#ctor">
+            <summary>
+            Создаёт главное окно, настраивает его под роль пользователя и открывает список товаров.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.LoadLogo">
+            <summary>
+            Загружает логотип компании из папки приложения.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.ApplyRole">
+            <summary>
+            Выводит ФИО и роль пользователя и показывает кнопки, доступные роли.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.MainFrame_Navigated(System.Object,System.Windows.Navigation.NavigationEventArgs)">
+            <summary>
+            Обновляет заголовок окна и доступность кнопки «Назад» после перехода.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.BackButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Возвращает на предыдущую страницу.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.ProductsButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает список товаров.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.OrdersButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает список заказов.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.SignOutButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            После подтверждения завершает сеанс и возвращает к окну входа.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.MainWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.OrderEditWindow">
+            <summary>
+            Окно добавления и редактирования заказа.
+            </summary>
+            <summary>
+            OrderEditWindow
+            </summary>
+        </member>
+        <member name="P:ToyStore.Views.OrderEditWindow.Current">
+            <summary>
+            Открытое окно редактирования заказа или null.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Views.OrderEditWindow.IsOpen">
+            <summary>
+            Открыто ли сейчас окно редактирования заказа.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.#ctor(ToyStore.Models.Order)">
+            <summary>
+            Создаёт окно и заполняет поля данными заказа.
+            </summary>
+            <param name="order">Редактируемый заказ или null для добавления нового.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.OnClosed(System.EventArgs)">
+            <summary>
+            Сбрасывает ссылку на открытое окно при его закрытии.
+            </summary>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.LoadLookups">
+            <summary>
+            Заполняет списки статусов и пунктов выдачи.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.PrepareForNewOrder">
+            <summary>
+            Готовит форму к добавлению нового заказа.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.FillFrom(ToyStore.Models.Order)">
+            <summary>
+            Заполняет поля формы данными заказа.
+            </summary>
+            <param name="order">Редактируемый заказ.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.SelectLookup(System.Windows.Controls.ComboBox,System.Int32)">
+            <summary>
+            Выбирает в выпадающем списке элемент с указанным идентификатором.
+            </summary>
+            <param name="box">Выпадающий список.</param>
+            <param name="id">Идентификатор элемента.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.CancelButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Закрывает окно без сохранения.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.SaveButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Проверяет данные и сохраняет заказ в базе данных.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.Validate(System.Collections.Generic.List{ToyStore.Models.OrderItem}@)">
+            <summary>
+            Проверяет поля формы и собирает состав заказа по введённым артикулам.
+            </summary>
+            <param name="items">Собранный состав заказа.</param>
+            <returns>Перечень ошибок или null, если данные корректны.</returns>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.FindExistingQuantity(System.Int32)">
+            <summary>
+            Возвращает прежнее количество товара в редактируемом заказе или 1 для нового товара.
+            </summary>
+            <param name="productId">Идентификатор товара.</param>
+            <returns>Количество товара.</returns>
+        </member>
+        <member name="M:ToyStore.Views.OrderEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.OrderListPage">
+            <summary>
+            Страница списка заказов.
+            </summary>
+            <summary>
+            OrderListPage
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.#ctor">
+            <summary>
+            Создаёт страницу и загружает список заказов.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.LoadStatuses">
+            <summary>
+            Заполняет фильтр по статусу заказа.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.LoadOrders">
+            <summary>
+            Загружает заказы из базы данных.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.Filters_Changed(System.Object,System.EventArgs)">
+            <summary>
+            Пересчитывает список при изменении условий отбора.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.ApplyFilters">
+            <summary>
+            Применяет условия отбора к списку заказов.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.Contains(System.String,System.String)">
+            <summary>
+            Проверяет вхождение подстроки без учёта регистра.
+            </summary>
+            <param name="source">Исходный список.</param>
+            <param name="query">Строка поиска.</param>
+            <returns>true, если подстрока найдена.</returns>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.OrderRow_MouseLeftButtonUp(System.Object,System.Windows.Input.MouseButtonEventArgs)">
+            <summary>
+            Открывает форму редактирования заказа по щелчку на строке (только для администратора).
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.AddButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает форму добавления заказа.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.OpenEditor(ToyStore.Models.Order)">
+            <summary>
+            Открывает форму заказа и обновляет список после сохранения.
+            </summary>
+            <param name="order">Заказ для редактирования или null для добавления.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.DeleteButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Удаляет заказ после подтверждения.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.OrderListPage.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.ProductEditWindow">
+            <summary>
+            Окно добавления и редактирования товара.
+            </summary>
+            <summary>
+            ProductEditWindow
+            </summary>
+        </member>
+        <member name="P:ToyStore.Views.ProductEditWindow.Current">
+            <summary>
+            Открытое окно редактирования товара или null.
+            </summary>
+        </member>
+        <member name="P:ToyStore.Views.ProductEditWindow.IsOpen">
+            <summary>
+            Открыто ли сейчас окно редактирования товара.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.#ctor(ToyStore.Models.Product)">
+            <summary>
+            Создаёт окно и заполняет поля данными товара.
+            </summary>
+            <param name="product">Редактируемый товар или null для добавления нового.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.OnClosed(System.EventArgs)">
+            <summary>
+            Сбрасывает ссылку на открытое окно при его закрытии.
+            </summary>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.LoadLookups">
+            <summary>
+            Заполняет выпадающие списки справочников.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.PrepareForNewProduct">
+            <summary>
+            Готовит форму к добавлению нового товара.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.FillFrom(ToyStore.Models.Product)">
+            <summary>
+            Заполняет поля формы данными товара.
+            </summary>
+            <param name="product">Редактируемый товар.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.SelectLookup(System.Windows.Controls.ComboBox,System.Int32)">
+            <summary>
+            Выбирает в выпадающем списке элемент с указанным идентификатором.
+            </summary>
+            <param name="box">Выпадающий список.</param>
+            <param name="id">Идентификатор элемента.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.UpdatePhotoPreview">
+            <summary>
+            Показывает выбранное, текущее или замещающее фото товара.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.ChoosePhotoButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает диалог выбора изображения товара.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.ClearPhotoButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Убирает фото товара.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.CancelButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Закрывает окно без сохранения.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.SaveButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Проверяет данные и сохраняет товар в базе данных.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.Validate(System.String,System.String,System.Decimal@,System.Int32@,System.Int32@)">
+            <summary>
+            Проверяет заполнение полей и преобразует числовые значения.
+            </summary>
+            <param name="article">Артикул товара.</param>
+            <param name="title">Наименование товара.</param>
+            <param name="price">Полученная цена.</param>
+            <param name="stock">Полученное количество на складе.</param>
+            <param name="discount">Полученная скидка.</param>
+            <returns>Перечень ошибок или null, если данные корректны.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.TryParsePrice(System.String,System.Decimal@)">
+            <summary>
+            Преобразует текст в цену, принимая точку и запятую как разделитель.
+            </summary>
+            <param name="text">Введённый текст.</param>
+            <param name="price">Полученная цена.</param>
+            <returns>true, если текст является числом.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.ResolvePhotoPath(System.String)">
+            <summary>
+            Сохраняет новое фото и удаляет прежнее; возвращает путь для записи в базу данных.
+            </summary>
+            <param name="article">Артикул товара, по которому формируется имя файла.</param>
+            <returns>Путь к фото для записи в базу данных.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductEditWindow.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+        <member name="T:ToyStore.Views.ProductListPage">
+            <summary>
+            Страница списка товаров.
+            </summary>
+            <summary>
+            ProductListPage
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.#ctor">
+            <summary>
+            Создаёт страницу и загружает список товаров.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.ApplyRole">
+            <summary>
+            Показывает поиск, сортировку, фильтр и кнопку добавления только доступным ролям.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.LoadSuppliers">
+            <summary>
+            Заполняет фильтр по поставщику.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.LoadProducts">
+            <summary>
+            Загружает товары из базы данных и применяет текущие условия отбора.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.Filters_Changed(System.Object,System.EventArgs)">
+            <summary>
+            Пересчитывает список при изменении поиска, сортировки или фильтра.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.ApplyFilters">
+            <summary>
+            Применяет к списку поиск, фильтр и сортировку совместно.
+            </summary>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.FilterBySearch(System.Collections.Generic.List{ToyStore.Models.Product},System.String)">
+            <summary>
+            Отбирает товары, у которых строка поиска встречается в любом текстовом поле.
+            </summary>
+            <param name="source">Исходный список товаров.</param>
+            <param name="query">Строка поиска.</param>
+            <returns>Отобранные товары.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.Contains(System.String,System.String)">
+            <summary>
+            Проверяет вхождение подстроки без учёта регистра.
+            </summary>
+            <param name="source">Исходный список.</param>
+            <param name="query">Строка поиска.</param>
+            <returns>true, если подстрока найдена.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.FilterBySupplier(System.Collections.Generic.List{ToyStore.Models.Product})">
+            <summary>
+            Отбирает товары выбранного поставщика.
+            </summary>
+            <param name="source">Исходный список.</param>
+            <returns>Отобранные товары.</returns>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.Sort(System.Collections.Generic.List{ToyStore.Models.Product})">
+            <summary>
+            Сортирует товары согласно выбранному режиму.
+            </summary>
+            <param name="products">Сортируемый список товаров.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.ProductRow_MouseLeftButtonUp(System.Object,System.Windows.Input.MouseButtonEventArgs)">
+            <summary>
+            Открывает форму редактирования товара по щелчку на строке (только для администратора).
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.AddButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Открывает форму добавления товара.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.OpenEditor(ToyStore.Models.Product)">
+            <summary>
+            Открывает форму товара, не допуская второго открытого окна редактирования, и обновляет список после сохранения.
+            </summary>
+            <param name="product">Товар для редактирования или null для добавления.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.DeleteButton_Click(System.Object,System.Windows.RoutedEventArgs)">
+            <summary>
+            Удаляет товар после подтверждения, если он не входит в заказы.
+            </summary>
+            <param name="sender">Источник события.</param>
+            <param name="e">Данные события.</param>
+        </member>
+        <member name="M:ToyStore.Views.ProductListPage.InitializeComponent">
+            <summary>
+            InitializeComponent
+            </summary>
+        </member>
+    </members>
+</doc>
