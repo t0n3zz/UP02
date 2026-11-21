@@ -1,0 +1,132 @@
+<Page x:Class="ToyStore.Views.ProductListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:helpers="clr-namespace:ToyStore.Helpers"
+      Title="Список товаров"
+      FontFamily="Arial"
+      Background="{StaticResource BackgroundBrush}">
+
+    <Page.Resources>
+        <helpers:PhotoConverter x:Key="PhotoConverter" />
+        <helpers:RowBackgroundConverter x:Key="RowBackgroundConverter" />
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVisibility" />
+        <helpers:PriceConverter x:Key="PriceConverter" />
+        <helpers:DiscountConverter x:Key="DiscountConverter" />
+    </Page.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Список товаров" Style="{StaticResource HeaderTextStyle}" />
+
+        <ListBox x:Name="ProductListBox" Grid.Row="1"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 BorderBrush="{StaticResource BorderBrush}">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+            </ListBox.ItemContainerStyle>
+
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{Binding Converter={StaticResource RowBackgroundConverter}}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1" CornerRadius="3" Padding="10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Width="150" Height="110"
+                                    BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"
+                                    Background="White" Margin="0,0,14,0">
+                                <Image Source="{Binding PhotoPath, Converter={StaticResource PhotoConverter}}"
+                                       Stretch="Uniform" Margin="3" />
+                            </Border>
+
+                            <StackPanel Grid.Column="1">
+                                <TextBlock FontWeight="Bold" FontSize="15">
+                                    <Run Text="{Binding CategoryTitle, Mode=OneWay}" />
+                                    <Run Text=" | " />
+                                    <Run Text="{Binding Title, Mode=OneWay}" />
+                                </TextBlock>
+
+                                <TextBlock Text="{Binding Description}" MaxHeight="34"
+                                           TextTrimming="CharacterEllipsis" Margin="0,2,0,4"
+                                           Foreground="{StaticResource MutedTextBrush}" />
+
+                                <TextBlock>
+                                    <Run Text="Артикул: " FontWeight="Bold" />
+                                    <Run Text="{Binding Article, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Производитель: " FontWeight="Bold" />
+                                    <Run Text="{Binding ManufacturerTitle, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Поставщик: " FontWeight="Bold" />
+                                    <Run Text="{Binding SupplierTitle, Mode=OneWay}" />
+                                </TextBlock>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Цена: " FontWeight="Bold" />
+                                    <!-- Цена без скидки -->
+                                    <TextBlock Text="{Binding Price, Converter={StaticResource PriceConverter}}"
+                                               Visibility="{Binding HasDiscount,
+                                                   Converter={StaticResource BoolToVisibility},
+                                                   ConverterParameter=invert}" />
+                                    <!-- Цена со скидкой: старая зачёркнута красным, итоговая чёрным -->
+                                    <TextBlock Text="{Binding Price, Converter={StaticResource PriceConverter}}"
+                                               Foreground="{StaticResource OldPriceBrush}"
+                                               TextDecorations="Strikethrough"
+                                               Visibility="{Binding HasDiscount,
+                                                   Converter={StaticResource BoolToVisibility}}" />
+                                    <TextBlock Text="{Binding FinalPrice, Converter={StaticResource PriceConverter}}"
+                                               FontWeight="Bold" Margin="8,0,0,0"
+                                               Visibility="{Binding HasDiscount,
+                                                   Converter={StaticResource BoolToVisibility}}" />
+                                </StackPanel>
+
+                                <TextBlock>
+                                    <Run Text="Единица измерения: " FontWeight="Bold" />
+                                    <Run Text="{Binding UnitTitle, Mode=OneWay}" />
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Количество на складе: " FontWeight="Bold" />
+                                    <Run Text="{Binding StockQuantity, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Width="140" VerticalAlignment="Center">
+                                <TextBlock Text="Действующая скидка"
+                                           HorizontalAlignment="Center" TextAlignment="Center"
+                                           Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBlock Text="{Binding Discount, Converter={StaticResource DiscountConverter}}"
+                                           FontSize="22" FontWeight="Bold"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="НЕТ НА СКЛАДЕ" FontWeight="Bold"
+                                           HorizontalAlignment="Center" Margin="0,6,0,0"
+                                           Foreground="{StaticResource OldPriceBrush}"
+                                           Visibility="{Binding IsOutOfStock,
+                                               Converter={StaticResource BoolToVisibility}}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock x:Name="CountTextBlock" Grid.Row="2" Margin="2,8,0,0"
+                   Foreground="{StaticResource MutedTextBrush}" />
+    </Grid>
+</Page>
