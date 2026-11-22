@@ -1,0 +1,52 @@
+<Window x:Class="BuildStore.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="СтройМатериалы — вход в систему"
+        Height="420" Width="520"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        FontFamily="Calibri"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid Margin="28">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Image x:Name="LogoImage" Grid.Row="0"
+               Height="84" HorizontalAlignment="Center"
+               Stretch="Uniform" Margin="0,0,0,12" />
+
+        <TextBlock Grid.Row="1" Text="Вход в систему"
+                   Style="{StaticResource HeaderTextStyle}"
+                   HorizontalAlignment="Center" />
+
+        <StackPanel Grid.Row="2" Margin="0,8,0,0">
+            <TextBlock Text="Логин" Style="{StaticResource FieldLabelStyle}" />
+            <TextBox x:Name="LoginTextBox" MaxLength="100" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="0,8,0,0">
+            <TextBlock Text="Пароль" Style="{StaticResource FieldLabelStyle}" />
+            <PasswordBox x:Name="PasswordBoxField" MaxLength="100"
+                         KeyDown="PasswordBoxField_KeyDown" />
+        </StackPanel>
+
+        <TextBlock x:Name="HintTextBlock" Grid.Row="4"
+                   Margin="4,14,4,0" VerticalAlignment="Top"
+                   Foreground="{StaticResource MutedTextBrush}"
+                   Text="Без учётной записи доступен просмотр товаров в режиме гостя." />
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button x:Name="SignInButton" Content="Войти" Click="SignInButton_Click"
+                    IsDefault="True" />
+            <Button x:Name="GuestButton" Content="Войти как гость" Click="GuestButton_Click"
+                    Background="{StaticResource SecondaryBrush}" />
+        </StackPanel>
+    </Grid>
+</Window>
