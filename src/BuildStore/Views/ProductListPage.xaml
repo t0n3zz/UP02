@@ -17,12 +17,55 @@
     <Grid Margin="16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="Список товаров" Style="{StaticResource HeaderTextStyle}" />
 
-        <ListBox x:Name="ProductListBox" Grid.Row="1"
+        <Border x:Name="ToolsPanel" Grid.Row="1"
+                Background="{StaticResource SecondaryBrush}"
+                Padding="10" Margin="0,0,0,10" CornerRadius="3">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Поиск" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox x:Name="SearchTextBox" TextChanged="Filters_Changed" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Сортировка" Style="{StaticResource FieldLabelStyle}" />
+                    <ComboBox x:Name="SortComboBox" SelectionChanged="Filters_Changed">
+                        <ComboBoxItem Content="Без сортировки" IsSelected="True" />
+                        <ComboBoxItem Content="Цена по возрастанию" />
+                        <ComboBoxItem Content="Цена по убыванию" />
+                        <ComboBoxItem Content="Количество по возрастанию" />
+                        <ComboBoxItem Content="Количество по убыванию" />
+                        <ComboBoxItem Content="Скидка по возрастанию" />
+                        <ComboBoxItem Content="Скидка по убыванию" />
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Производитель" Style="{StaticResource FieldLabelStyle}" />
+                    <ComboBox x:Name="ManufacturerComboBox" SelectionChanged="Filters_Changed"
+                              DisplayMemberPath="Title" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" VerticalAlignment="Bottom">
+                    <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click"
+                            Visibility="Collapsed" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ListBox x:Name="ProductListBox" Grid.Row="2"
                  HorizontalContentAlignment="Stretch"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                  BorderBrush="{StaticResource BorderBrush}">
@@ -38,7 +81,9 @@
                 <DataTemplate>
                     <Border Background="{Binding Converter={StaticResource RowBackgroundConverter}}"
                             BorderBrush="{StaticResource BorderBrush}"
-                            BorderThickness="1" CornerRadius="3" Padding="10">
+                            BorderThickness="1" CornerRadius="3" Padding="10"
+                            MouseLeftButtonUp="ProductRow_MouseLeftButtonUp"
+                            Cursor="Hand">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -107,6 +152,12 @@
                                 <TextBlock Text="{Binding Discount, Converter={StaticResource DiscountConverter}}"
                                            FontSize="22" FontWeight="Bold"
                                            HorizontalAlignment="Center" />
+                                <Button Content="Удалить" Click="DeleteButton_Click"
+                                        MinWidth="110" Height="28" Margin="0,8,0,0"
+                                        Background="{StaticResource BackgroundBrush}"
+                                        Visibility="{Binding DataContext.CanEdit,
+                                            RelativeSource={RelativeSource AncestorType=Page},
+                                            Converter={StaticResource BoolToVisibility}}" />
                             </StackPanel>
                         </Grid>
                     </Border>
