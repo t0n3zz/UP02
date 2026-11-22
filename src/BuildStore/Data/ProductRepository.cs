@@ -4,6 +4,9 @@ using BuildStore.Models;
 
 namespace BuildStore.Data
 {
+    /// <summary>
+    /// Чтение и изменение товаров в базе данных.
+    /// </summary>
     public static class ProductRepository
     {
         private const string SelectSql = @"
@@ -17,6 +20,11 @@ FROM    dbo.Product AS p
         INNER JOIN dbo.Manufacturer AS m ON m.ManufacturerId = p.ManufacturerId
         INNER JOIN dbo.Unit         AS u ON u.UnitId         = p.UnitId";
 
+        /// <summary>
+        /// Преобразует строку результата в товар.
+        /// </summary>
+        /// <param name="reader">Читатель результата запроса.</param>
+        /// <returns>Объект, заполненный значениями строки.</returns>
         private static Product Map(SqlDataReader reader)
         {
             return new Product
@@ -40,18 +48,20 @@ FROM    dbo.Product AS p
             };
         }
 
+        /// <summary>
+        /// Возвращает все товары со значениями справочников.
+        /// </summary>
+        /// <returns>Список товаров.</returns>
         public static List<Product> GetAll()
         {
             return Database.Query(SelectSql + " ORDER BY p.ProductId", Map);
         }
 
-        public static Product GetById(int productId)
-        {
-            List<Product> found = Database.Query(
-                SelectSql + " WHERE p.ProductId = @id", Map, "@id", productId);
-            return found.Count == 0 ? null : found[0];
-        }
-
+        /// <summary>
+        /// Находит товар по артикулу.
+        /// </summary>
+        /// <param name="article">Артикул товара.</param>
+        /// <returns>Товар или null.</returns>
         public static Product GetByArticle(string article)
         {
             List<Product> found = Database.Query(
@@ -59,13 +69,23 @@ FROM    dbo.Product AS p
             return found.Count == 0 ? null : found[0];
         }
 
-        // У ProductId нет IDENTITY: следующий номер назначает приложение.
+        // ProductId без IDENTITY, поэтому берём max + 1
+        /// <summary>
+        /// Вычисляет ID нового товара: на 1 больше максимального.
+        /// </summary>
+        /// <returns>Новый идентификатор.</returns>
         public static int GetNextId()
         {
             object value = Database.Scalar("SELECT ISNULL(MAX(ProductId), 0) + 1 FROM dbo.Product");
             return (int)value;
         }
 
+        /// <summary>
+        /// Проверяет, занят ли артикул другим товаром.
+        /// </summary>
+        /// <param name="article">Артикул товара.</param>
+        /// <param name="exceptProductId">ID товара, который не учитывается при проверке.</param>
+        /// <returns>true, если артикул уже используется.</returns>
         public static bool ArticleExists(string article, int exceptProductId)
         {
             object value = Database.Scalar(
@@ -74,6 +94,11 @@ FROM    dbo.Product AS p
             return (int)value > 0;
         }
 
+        /// <summary>
+        /// Проверяет, входит ли товар хотя бы в один заказ.
+        /// </summary>
+        /// <param name="productId">Идентификатор товара.</param>
+        /// <returns>true, если товар есть в заказах.</returns>
         public static bool IsUsedInOrders(int productId)
         {
             object value = Database.Scalar(
@@ -81,6 +106,10 @@ FROM    dbo.Product AS p
             return (int)value > 0;
         }
 
+        /// <summary>
+        /// Добавляет товар в базу данных.
+        /// </summary>
+        /// <param name="product">Добавляемый товар.</param>
         public static void Insert(Product product)
         {
             Database.Execute(@"
@@ -104,6 +133,10 @@ VALUES
                 "@photo", product.PhotoPath);
         }
 
+        /// <summary>
+        /// Сохраняет изменения товара.
+        /// </summary>
+        /// <param name="product">Изменённый товар.</param>
         public static void Update(Product product)
         {
             Database.Execute(@"
@@ -134,6 +167,10 @@ WHERE   ProductId = @id",
                 "@photo", product.PhotoPath);
         }
 
+        /// <summary>
+        /// Удаляет товар.
+        /// </summary>
+        /// <param name="productId">Идентификатор товара.</param>
         public static void Delete(int productId)
         {
             Database.Execute("DELETE FROM dbo.Product WHERE ProductId = @id", "@id", productId);

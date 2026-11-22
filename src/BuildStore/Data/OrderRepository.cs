@@ -4,8 +4,16 @@ using BuildStore.Models;
 
 namespace BuildStore.Data
 {
+    /// <summary>
+    /// Чтение и изменение заказов в базе данных.
+    /// </summary>
     public static class OrderRepository
     {
+        /// <summary>
+        /// Преобразует строку результата в заказ.
+        /// </summary>
+        /// <param name="reader">Читатель результата запроса.</param>
+        /// <returns>Объект, заполненный значениями строки.</returns>
         private static Order Map(SqlDataReader reader)
         {
             return new Order
@@ -31,6 +39,10 @@ FROM    dbo.[Order] AS o
         INNER JOIN dbo.OrderStatus AS st ON st.OrderStatusId = o.OrderStatusId
         LEFT  JOIN dbo.[User]      AS u  ON u.UserId         = o.UserId";
 
+        /// <summary>
+        /// Возвращает все заказы вместе с их составом.
+        /// </summary>
+        /// <returns>Список заказов.</returns>
         public static List<Order> GetAll()
         {
             List<Order> orders = Database.Query(SelectSql + " ORDER BY o.OrderId", Map);
@@ -66,12 +78,20 @@ ORDER BY op.OrderId, p.Article",
             return orders;
         }
 
+        /// <summary>
+        /// Вычисляет номер нового заказа: на 1 больше максимального.
+        /// </summary>
+        /// <returns>Новый номер заказа.</returns>
         public static int GetNextId()
         {
             object value = Database.Scalar("SELECT ISNULL(MAX(OrderId), 0) + 1 FROM dbo.[Order]");
             return (int)value;
         }
 
+        /// <summary>
+        /// Вычисляет код получения для нового заказа.
+        /// </summary>
+        /// <returns>Код получения.</returns>
         public static int GetNextReceiveCode()
         {
             object value = Database.Scalar(
@@ -79,6 +99,10 @@ ORDER BY op.OrderId, p.Article",
             return (int)value;
         }
 
+        /// <summary>
+        /// Добавляет заказ в базу данных.
+        /// </summary>
+        /// <param name="order">Добавляемый заказ.</param>
         public static void Insert(Order order)
         {
             Database.Execute(@"
@@ -95,6 +119,10 @@ VALUES
                 "@statusId", order.OrderStatusId);
         }
 
+        /// <summary>
+        /// Сохраняет изменения заказа.
+        /// </summary>
+        /// <param name="order">Изменённый заказ.</param>
         public static void Update(Order order)
         {
             Database.Execute(@"
@@ -113,6 +141,11 @@ WHERE   OrderId = @id",
                 "@statusId", order.OrderStatusId);
         }
 
+        /// <summary>
+        /// Заменяет состав заказа указанным списком позиций.
+        /// </summary>
+        /// <param name="orderId">Номер заказа.</param>
+        /// <param name="items">Позиции заказа.</param>
         public static void ReplaceItems(int orderId, List<OrderItem> items)
         {
             Database.Execute("DELETE FROM dbo.OrderProduct WHERE OrderId = @id", "@id", orderId);
@@ -128,6 +161,10 @@ WHERE   OrderId = @id",
             }
         }
 
+        /// <summary>
+        /// Удаляет заказ вместе с его составом.
+        /// </summary>
+        /// <param name="orderId">Номер заказа.</param>
         public static void Delete(int orderId)
         {
             Database.Execute("DELETE FROM dbo.[Order] WHERE OrderId = @id", "@id", orderId);

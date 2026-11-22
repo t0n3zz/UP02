@@ -9,10 +9,16 @@ using BuildStore.Models;
 
 namespace BuildStore.Views
 {
+    /// <summary>
+    /// Страница списка товаров.
+    /// </summary>
     public partial class ProductListPage : Page
     {
         private List<Product> allProducts = new List<Product>();
 
+        /// <summary>
+        /// Создаёт страницу и загружает список товаров.
+        /// </summary>
         public ProductListPage()
         {
             InitializeComponent();
@@ -23,6 +29,9 @@ namespace BuildStore.Views
             LoadProducts();
         }
 
+        /// <summary>
+        /// Показывает поиск, сортировку, фильтр и кнопку добавления только доступным ролям.
+        /// </summary>
         private void ApplyRole()
         {
             User user = AppSession.CurrentUser;
@@ -30,6 +39,9 @@ namespace BuildStore.Views
             AddButton.Visibility = user.CanEdit ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>
+        /// Заполняет фильтр по производителю.
+        /// </summary>
         private void LoadManufacturers()
         {
             try
@@ -44,6 +56,9 @@ namespace BuildStore.Views
             }
         }
 
+        /// <summary>
+        /// Загружает товары из базы данных и применяет текущие условия отбора.
+        /// </summary>
         private void LoadProducts()
         {
             try
@@ -61,6 +76,11 @@ namespace BuildStore.Views
             ApplyFilters();
         }
 
+        /// <summary>
+        /// Пересчитывает список при изменении поиска, сортировки или фильтра.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void Filters_Changed(object sender, EventArgs e)
         {
             if (!IsInitialized)
@@ -71,14 +91,16 @@ namespace BuildStore.Views
             ApplyFilters();
         }
 
+        /// <summary>
+        /// Применяет к списку поиск, фильтр и сортировку совместно.
+        /// </summary>
         private void ApplyFilters()
         {
             List<Product> result = new List<Product>(allProducts);
 
             if (AppSession.CurrentUser.CanSearchAndFilter)
             {
-                // Порядок важен: сортировка идёт последней, поэтому выбранный
-                // пользователем порядок сохраняется при смене поиска и фильтра.
+                // сортировка последней, иначе фильтр собьёт порядок
                 result = FilterBySearch(result, SearchTextBox.Text);
                 result = FilterByManufacturer(result);
                 Sort(result);
@@ -87,6 +109,12 @@ namespace BuildStore.Views
             ProductListBox.ItemsSource = result;
         }
 
+        /// <summary>
+        /// Отбирает товары, у которых строка поиска встречается в любом текстовом поле.
+        /// </summary>
+        /// <param name="source">Исходный список товаров.</param>
+        /// <param name="query">Строка поиска.</param>
+        /// <returns>Отобранные товары.</returns>
         private static List<Product> FilterBySearch(List<Product> source, string query)
         {
             string text = (query ?? string.Empty).Trim();
@@ -115,17 +143,27 @@ namespace BuildStore.Views
             return result;
         }
 
+        /// <summary>
+        /// Проверяет вхождение подстроки без учёта регистра.
+        /// </summary>
+        /// <param name="source">Исходный список.</param>
+        /// <param name="query">Строка поиска.</param>
+        /// <returns>true, если подстрока найдена.</returns>
         private static bool Contains(string source, string query)
         {
             return source != null
                 && source.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
+        /// <summary>
+        /// Отбирает товары выбранного производителя.
+        /// </summary>
+        /// <param name="source">Исходный список.</param>
+        /// <returns>Отобранные товары.</returns>
         private List<Product> FilterByManufacturer(List<Product> source)
         {
             Lookup selected = ManufacturerComboBox.SelectedItem as Lookup;
 
-            // Id = 0 — пункт «Все производители», фильтр сброшен.
             if (selected == null || selected.Id == 0)
             {
                 return source;
@@ -144,6 +182,10 @@ namespace BuildStore.Views
             return result;
         }
 
+        /// <summary>
+        /// Сортирует товары согласно выбранному режиму.
+        /// </summary>
+        /// <param name="products">Сортируемый список товаров.</param>
         private void Sort(List<Product> products)
         {
             switch (SortComboBox.SelectedIndex)
@@ -169,6 +211,11 @@ namespace BuildStore.Views
             }
         }
 
+        /// <summary>
+        /// Открывает форму редактирования товара по щелчку на строке (только для администратора).
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void ProductRow_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (!AppSession.CurrentUser.CanEdit)
@@ -185,11 +232,20 @@ namespace BuildStore.Views
             }
         }
 
+        /// <summary>
+        /// Открывает форму добавления товара.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
             OpenEditor(null);
         }
 
+        /// <summary>
+        /// Открывает форму товара, не допуская второго открытого окна редактирования, и обновляет список после сохранения.
+        /// </summary>
+        /// <param name="product">Товар для редактирования или null для добавления.</param>
         private void OpenEditor(Product product)
         {
             if (ProductEditWindow.IsOpen)
@@ -210,9 +266,14 @@ namespace BuildStore.Views
             }
         }
 
+        /// <summary>
+        /// Удаляет товар после подтверждения, если он не входит в заказы.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void DeleteButton_Click(object sender, RoutedEventArgs e)
         {
-            // Без этого клик всплывёт до строки списка и откроет форму редактирования.
+            // чтобы клик по кнопке не открыл редактирование
             e.Handled = true;
 
             Button button = sender as Button;
