@@ -1,0 +1,9 @@
+.vs/
+*.user
+*.suo
+*.cache
+
+**/obj/
+**/bin/Debug/
+
+!**/bin/Release/
