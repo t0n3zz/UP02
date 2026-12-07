@@ -4,8 +4,16 @@ using BikeStore.Models;
 
 namespace BikeStore.Data
 {
+    /// <summary>
+    /// Работа с учётными записями пользователей.
+    /// </summary>
     public static class UserRepository
     {
+        /// <summary>
+        /// Преобразует строку результата в пользователя.
+        /// </summary>
+        /// <param name="reader">Читатель результата запроса.</param>
+        /// <returns>Объект, заполненный значениями строки.</returns>
         private static User Map(SqlDataReader reader)
         {
             return new User
@@ -19,6 +27,12 @@ namespace BikeStore.Data
             };
         }
 
+        /// <summary>
+        /// Ищет пользователя по логину и паролю.
+        /// </summary>
+        /// <param name="login">Логин.</param>
+        /// <param name="password">Пароль.</param>
+        /// <returns>Найденный пользователь или null.</returns>
         public static User Authenticate(string login, string password)
         {
             List<User> found = Database.Query(@"

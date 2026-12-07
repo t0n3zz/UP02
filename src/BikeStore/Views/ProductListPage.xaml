@@ -111,8 +111,11 @@
                                     <Run Text="{Binding Title, Mode=OneWay}" />
                                 </TextBlock>
 
-                                <TextBlock Text="{Binding Description}" MaxHeight="34"
-                                           TextTrimming="CharacterEllipsis" Margin="0,2,0,4" />
+                                <TextBlock MaxHeight="34"
+                                           TextTrimming="CharacterEllipsis" Margin="0,2,0,4">
+                                    <Run Text="Описание товара: " FontWeight="Bold" />
+                                    <Run Text="{Binding Description, Mode=OneWay}" />
+                                </TextBlock>
 
                                 <TextBlock>
                                     <Run Text="Производитель: " FontWeight="Bold" />

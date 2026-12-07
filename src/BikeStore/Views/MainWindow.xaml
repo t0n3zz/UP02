@@ -30,6 +30,8 @@
                             MinWidth="100" IsEnabled="False"
                             Style="{StaticResource SecondaryButtonStyle}" />
                     <Button Content="Товары" Click="ProductsButton_Click" MinWidth="110" />
+                    <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click"
+                            MinWidth="110" Visibility="Collapsed" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
