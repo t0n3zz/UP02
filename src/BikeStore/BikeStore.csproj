@@ -72,6 +72,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\ProductEditWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App.xaml.cs">
@@ -85,6 +89,7 @@
     <Compile Include="Helpers\AppSession.cs" />
     <Compile Include="Helpers\Converters.cs" />
     <Compile Include="Helpers\Dialogs.cs" />
+    <Compile Include="Helpers\ImageHelper.cs" />
     <Compile Include="Models\Entities.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Views\LoginWindow.xaml.cs">
@@ -97,6 +102,10 @@
     </Compile>
     <Compile Include="Views\ProductListPage.xaml.cs">
       <DependentUpon>ProductListPage.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Views\ProductEditWindow.xaml.cs">
+      <DependentUpon>ProductEditWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
